@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS5 蓝白 VS Switch 彩色流光对比</title>
+    <style>
+        /* --- 1. 定义全局颜色变量 --- */
+        :root {
+            /* 基础背景色 */
+            --bg-color: #e4e6eb;
+            --card-bg: #ffffff;
+            --card-empty-inner-bg: #f0f2f5; 
+            --text-color: #333333;
+            --btn-bg: #d8dadf;
+            --btn-icon: #333;
+
+            /* PS5 风格: 蓝白 */
+            --sheen-blue: #0070d1;
+            --sheen-white: #ffffff;
+        }
+
+        /* 暗色主题 */
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --card-empty-inner-bg: #252525;
+            --text-color: #ffffff;
+            --btn-bg: #2d2d2d;
+            --btn-icon: #fff;
+            
+            --sheen-blue: #0070d1;
+            --sheen-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* 标题说明 */
+        h2 { margin-bottom: 30px; font-weight: normal; opacity: 0.8; }
+
+        .theme-toggle-btn {
+            position: absolute; top: 20px; right: 20px; background: var(--btn-bg); border: none; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; outline: none; transition: background 0.3s ease, transform 0.2s ease; z-index: 100;
+        }
+        .theme-toggle-btn:hover { transform: scale(1.1); }
+        .theme-toggle-btn svg { width: 24px; height: 24px; fill: var(--btn-icon); transition: fill 0.3s ease; }
+        .moon-icon { display: none; } .sun-icon { display: block; }
+        [data-theme="dark"] .moon-icon { display: block; } [data-theme="dark"] .sun-icon { display: none; }
+
+        .cards-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .game-card {
+            position: relative;
+            width: 300px;
+            height: 170px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            cursor: pointer;
+            outline: none; 
+            overflow: hidden; 
+            transition: background-color 0.3s ease;
+        }
+
+        .card-inner {
+            /* 缝隙: 4px */
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            margin: 4px;
+            border-radius: 7px;
+            position: relative;
+            z-index: 2;
+            object-fit: cover;
+            background-color: var(--card-empty-inner-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: var(--text-color);
+            opacity: 0.8;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        img.card-inner { background-color: transparent; opacity: 1; }
+
+        /* --- 默认: PS5 蓝白流光 --- */
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -100%; left: -100%; width: 300%; height: 300%;
+            z-index: 1;
+            /* 蓝 -> 白 -> 蓝 */
+            background: conic-gradient(
+                var(--sheen-blue) 0deg,   
+                var(--sheen-white) 140deg, 
+                var(--sheen-white) 220deg, 
+                var(--sheen-blue) 360deg
+            );
+            opacity: 0; 
+            transition: opacity 0.3s ease;
+            animation: rotate-border 3s linear infinite; /* 稍微放慢一点点显优雅 */
+        }
+
+        /* --- 新增: Switch / RGB 彩色流光 --- */
+        .game-card.rainbow::before {
+            /* 全光谱渐变：红橙黄绿青蓝紫红 
+               这种连续的颜色变化会产生极其强烈的视觉流动感
+            */
+            background: conic-gradient(
+                #ff0000, 
+                #ff7f00, 
+                #ffff00, 
+                #00ff00, 
+                #00ffff, 
+                #0000ff, 
+                #8b00ff, 
+                #ff0000
+            );
+            /* 彩色流光通常需要转得快一点才显得更有活力 */
+            animation: rotate-border 2s linear infinite;
+        }
+
+        /* 可选: 霓虹版 (Switch OLED 风格) 
+           不仅彩色，还加了高斯模糊，让它像霓虹灯管一样发光
+        */
+        .game-card.neon::before {
+            background: conic-gradient(
+                #ff0055, /* Switch 红 */
+                #00aaff, /* Switch 蓝 */
+                #ff0055  /* 循环 */
+            );
+            /* 稍微加一点模糊，让光晕散开 */
+            filter: blur(10px); 
+            /* 因为blur了，为了防止边缘露馅，可以适当放大一点 */
+            width: 350%; height: 350%; top: -125%; left: -125%;
+        }
+
+
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .game-card:hover::before,
+        .game-card:focus::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle-btn" id="themeBtn"><svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg><svg class="moon-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg></button>
+
+    <h2>鼠标悬停 / 点击选中 查看区别</h2>
+
+    <div class="cards-container">
+        
+        <div class="game-card" tabindex="0">
+            <div class="card-inner">
+                PS5 蓝白风格<br>(克制、高级)
+            </div>
+        </div>
+
+        <div class="game-card rainbow" tabindex="0">
+            <div class="card-inner">
+                全彩 RGB 风格<br>(电竞、甚至有点土?)
+            </div>
+        </div>
+
+        <div class="game-card neon" tabindex="0">
+            <div class="card-inner">
+                Joy-Con 霓虹红蓝<br>(模糊光晕效果)
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const htmlElement = document.documentElement;
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlElement.setAttribute('data-theme', savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+    </script>
+
+</body>
+</html>
