@@ -1,0 +1,100 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="using:FlowingLightFrame.Controls"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+        x:Class="FlowingLightFrame.MainWindow"
+        Title="流光边框演示 - Flowing Light Frame Demo"
+        Width="1000" Height="600"
+        Background="#121212">
+    
+    <Grid RowDefinitions="Auto,*">
+        <!-- Title -->
+        <TextBlock Grid.Row="0" 
+                   Text="鼠标悬停 / 点击选中 查看区别" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,30,0,20"
+                   Foreground="#CCCCCC"
+                   FontSize="18"/>
+        
+        <!-- Cards Container -->
+        <StackPanel Grid.Row="1" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Center"
+                    Spacing="40">
+            
+            <!-- PS5 Blue-White Style -->
+            <controls:FlowingLightBorder 
+                BorderStyle="PS5BlueWhite"
+                Width="300" Height="170"
+                GlowCornerRadius="10"
+                GlowBorderThickness="4"
+                RotationSpeed="2"
+                AlwaysGlow="True"
+                InnerBackground="#252525">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="PS5 蓝白风格" 
+                               Foreground="#CCCCCC" 
+                               FontWeight="Bold"
+                               FontSize="16"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="(克制、高级)" 
+                               Foreground="#999999" 
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </controls:FlowingLightBorder>
+            
+            <!-- Rainbow RGB Style -->
+            <controls:FlowingLightBorder 
+                BorderStyle="Rainbow"
+                Width="300" Height="170"
+                GlowCornerRadius="10"
+                GlowBorderThickness="4"
+                RotationSpeed="3"
+                AlwaysGlow="True"
+                InnerBackground="#252525">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="全彩 RGB 风格" 
+                               Foreground="#CCCCCC" 
+                               FontWeight="Bold"
+                               FontSize="16"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="(电竞、甚至有点土?)" 
+                               Foreground="#999999" 
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </controls:FlowingLightBorder>
+            
+            <!-- Neon Red-Blue Style -->
+            <controls:FlowingLightBorder 
+                BorderStyle="NeonRedBlue"
+                Width="300" Height="170"
+                GlowCornerRadius="10"
+                GlowBorderThickness="4"
+                RotationSpeed="2"
+                BlurRadius="10"
+                AlwaysGlow="True"
+                InnerBackground="#252525">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Joy-Con 霓虹红蓝" 
+                               Foreground="#CCCCCC" 
+                               FontWeight="Bold"
+                               FontSize="16"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="(模糊光晕效果)" 
+                               Foreground="#999999" 
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </controls:FlowingLightBorder>
+            
+        </StackPanel>
+    </Grid>
+</Window>
